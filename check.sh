@@ -13,7 +13,7 @@ if [[ ${TEST:-} == true ]]; then
   msg="Test OK, earliest: ${first:-none}"
 elif [[ -n $first && $first < ${TARGET:-2027-01-20} ]]; then
   msg="Earlier slot: $first"
-elif [[ $now =~ ^07[012] ]]; then
+elif [[ $now > 0659 && $now < 0715 ]]; then
   msg="Alive, earliest: ${first:-none}"
 else
   exit 0
