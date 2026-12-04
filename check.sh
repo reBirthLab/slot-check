@@ -12,6 +12,12 @@ times=$(jq -r '[.availableDays[0].offices[]?.appointments[]?] | sort | .[]' <<<"
 slot="${first:-none}${times:+ $times}"
 echo "earliest: $slot"
 
+if [[ -n $first ]]; then
+  curl -fsS --max-time 20 -X POST "$PUBLISH_URL/ingest" \
+    -H "Authorization: Bearer $PUBLISH_TOKEN" \
+    -d "[[\"$(date -u +%FT%TZ)\",\"$first\",\"$times\"]]" >/dev/null || true
+fi
+
 if [[ ${TEST:-} == true ]]; then
   msg="Test OK, earliest: $slot"
 elif [[ -n $first && $first < ${TARGET:-2027-01-20} ]]; then
